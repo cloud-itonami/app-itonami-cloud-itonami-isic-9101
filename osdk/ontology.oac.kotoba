@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9101
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.libraryarchiveops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9101")
+  (:iri-base "https://itonami.cloud/ns/library-archive-ops#")
+
+  (class :library-archive-ops/CatalogedItem
+    (:extends [:kotoba/Resource])
+    (:implements [:library-archive-ops/DomainGovernedArtifact])
+    (:primary-key :library-archive-ops/entityId)
+    (:required [:library-archive-ops/entityId :library-archive-ops/title :library-archive-ops/formatCode :library-archive-ops/intakeDate :library-archive-ops/conditionGrade :library-archive-ops/isArchival])
+    (:invariant "An item must have a completed LegalDepositAssessment before it can be linked to a LendingRecord or ExhibitionEntry.")
+    (:meaning "governs the state transitions of a cataloged item from intake through lending, preservation, and exhibition"))
+
+  (class :library-archive-ops/LegalDepositAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:library-archive-ops/DomainGovernedArtifact])
+    (:primary-key :library-archive-ops/entityId)
+    (:required [:library-archive-ops/entityId :library-archive-ops/jurisdictionCode :library-archive-ops/complianceStatus :library-archive-ops/assessmentDate :library-archive-ops/riskScore :library-archive-ops/requiresPreservation])
+    (:invariant "Items with conditionGrade below 30 or riskScore above 0.7 must have an active PreservationPlan with priorityLevel of 1 or 2.")
+    (:meaning "classifies preservation priority based on item condition grade and regulatory risk score"))
+
+  (class :library-archive-ops/LendingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:library-archive-ops/DomainGovernedArtifact])
+    (:primary-key :library-archive-ops/entityId)
+    (:required [:library-archive-ops/entityId :library-archive-ops/borrowerId :library-archive-ops/checkoutDate :library-archive-ops/dueDate :library-archive-ops/renewalCount :library-archive-ops/isOverdue])
+    (:invariant "An item cannot be lent if it has an active ExhibitionEntry with accessLevel of 'closed' or if its PreservationPlan has isActive set to false")
+    (:meaning "determines whether a cataloged item is eligible for circulation based on access level and preservation status"))
+
+  (class :library-archive-ops/PreservationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:library-archive-ops/DomainGovernedArtifact])
+    (:primary-key :library-archive-ops/entityId)
+    (:required [:library-archive-ops/entityId :library-archive-ops/planType :library-archive-ops/priorityLevel :library-archive-ops/lastReviewed :library-archive-ops/environmentalControl :library-archive-ops/isActive])
+    (:invariant "Any GovernanceDirective with enforcementLevel of 3 and isBinding set to true must be satisfied before the corresponding scoped action comple")
+    (:meaning "ensures operational actions conform to active GovernanceDirectives within their declared scope"))
+
+  (class :library-archive-ops/ExhibitionEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:library-archive-ops/DomainGovernedArtifact])
+    (:primary-key :library-archive-ops/entityId)
+    (:required [:library-archive-ops/entityId :library-archive-ops/venueName :library-archive-ops/startDate :library-archive-ops/endDate :library-archive-ops/accessLevel :library-archive-ops/visitorCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An item or collection segment scheduled for public exhibition, with provenance and access controls."))
+
+  (class :library-archive-ops/GovernanceDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:library-archive-ops/DomainGovernedArtifact])
+    (:primary-key :library-archive-ops/entityId)
+    (:required [:library-archive-ops/entityId :library-archive-ops/directiveCode :library-archive-ops/issuedDate :library-archive-ops/scope :library-archive-ops/enforcementLevel :library-archive-ops/isBinding])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy or regulatory directive issued by the Library Governor to govern operational conduct."))
+
+  (relation :library-archive-ops/itemHasAssessment
+    (:from :library-archive-ops/CatalogedItem)
+    (:to :library-archive-ops/LegalDepositAssessment)
+    (:foreign-key :library-archive-ops/entityId))
+
+  (relation :library-archive-ops/itemHasLendingRecord
+    (:from :library-archive-ops/CatalogedItem)
+    (:to :library-archive-ops/LendingRecord)
+    (:foreign-key :library-archive-ops/entityId))
+
+  (relation :library-archive-ops/itemHasPreservationPlan
+    (:from :library-archive-ops/CatalogedItem)
+    (:to :library-archive-ops/PreservationPlan)
+    (:foreign-key :library-archive-ops/entityId))
+
+  (relation :library-archive-ops/itemScheduledForExhibition
+    (:from :library-archive-ops/CatalogedItem)
+    (:to :library-archive-ops/ExhibitionEntry)
+    (:foreign-key :library-archive-ops/entityId))
+
+  (relation :library-archive-ops/directiveGovernsPreservation
+    (:from :library-archive-ops/GovernanceDirective)
+    (:to :library-archive-ops/PreservationPlan)
+    (:foreign-key :library-archive-ops/entityId))
+
+  (action :library-archive-ops/register-cataloged-item
+    (:target :library-archive-ops/CatalogedItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new item into the collection with intake metadata and condition grading."))
+
+  (action :library-archive-ops/assess-legal-deposit
+    (:target :library-archive-ops/LegalDepositAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs a jurisdiction-specific regulatory assessment for an item's legal deposit eligibility."))
+
+  (action :library-archive-ops/issue-lending-record
+    (:target :library-archive-ops/LendingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new lending record for an item checkout with due date and renewal terms."))
+
+  (action :library-archive-ops/activate-preservation-plan
+    (:target :library-archive-ops/PreservationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a preservation plan and sets environmental control monitoring parameters."))
+
+  (action :library-archive-ops/schedule-exhibition-entry
+    (:target :library-archive-ops/ExhibitionEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules an item or collection segment for public exhibition with access controls."))
+
+  (action :library-archive-ops/issue-governance-directive
+    (:target :library-archive-ops/GovernanceDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new governance directive from the Library Governor with scope and enforcement level."))
+
+)
