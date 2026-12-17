@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CatalogedItem } from './CatalogedItem.js';
+import type { Isic9101ConceptNode } from './Isic9101ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LendingRecord {
+export namespace Isic9101CrosswalkEdge {
   export type PropertyKeys =
-    | 'borrowerId'
-    | 'checkoutDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dueDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOverdue'
-    | 'renewalCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogedItem: $SingleLinkAccessor<CatalogedItem>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9101ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BorrowerId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly borrowerId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckoutDate'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkoutDate: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +58,15 @@ export namespace LendingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DueDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dueDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +82,33 @@ export namespace LendingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsOverdue'
+     *   display name: 'MappingRelation'
      */
-    readonly isOverdue: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenewalCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renewalCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace LendingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LendingRecord, LendingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9101CrosswalkEdge, Isic9101CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LendingRecord.Props = keyof LendingRecord.Props,
-  > = $Osdk.Instance<LendingRecord, OPTIONS, K>;
+    K extends keyof Isic9101CrosswalkEdge.Props = keyof Isic9101CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9101CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LendingRecord.Props = keyof LendingRecord.Props,
+    K extends keyof Isic9101CrosswalkEdge.Props = keyof Isic9101CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LendingRecord extends $ObjectTypeDefinition {
+export interface Isic9101CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LendingRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9101CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LendingRecord.ObjectSet;
-    props: LendingRecord.Props;
-    linksType: LendingRecord.Links;
-    strictProps: LendingRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LendingRecord';
-    description: "A record tracking an item's circulation to a borrower, including due dates and renewal history.";
-    displayName: 'Lending Record';
+    objectSet: Isic9101CrosswalkEdge.ObjectSet;
+    props: Isic9101CrosswalkEdge.Props;
+    linksType: Isic9101CrosswalkEdge.Links;
+    strictProps: Isic9101CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9101CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9101 concepts to external registries.';
+    displayName: 'ISIC-9101 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface LendingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogedItem: $ObjectMetadata.Link<CatalogedItem, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic9101ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BorrowerId'
+       *   display name: 'CanonicalTargetId'
        */
-      borrowerId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckoutDate'
+       *   display name: 'ConceptNodeId'
        */
-      checkoutDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +193,15 @@ export interface LendingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DueDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +217,33 @@ export interface LendingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOverdue'
+       *   display name: 'MappingRelation'
        */
-      isOverdue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenewalCount'
+       *   display name: 'OntologyVerificationState'
        */
-      renewalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface LendingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LendingRecord';
+    rid: 'ri.Isic9101CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LendingRecord = {
+export const Isic9101CrosswalkEdge = {
   type: 'object',
-  apiName: 'LendingRecord',
+  apiName: 'Isic9101CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LendingRecord',
+    rid: 'ri.Isic9101CrosswalkEdge',
   },
-} satisfies LendingRecord & { internalDoNotUseMetadata: { rid: string } } as LendingRecord;
+} satisfies Isic9101CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9101CrosswalkEdge;
