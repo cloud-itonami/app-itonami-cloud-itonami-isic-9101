@@ -1,23 +1,16 @@
-export {
-  activatePreservationPlan,
-  assessLegalDeposit,
-  issueGovernanceDirective,
-  issueLendingRecord,
-  registerCatalogedItem,
-  scheduleExhibitionEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CatalogedItem,
-  ExhibitionEntry,
-  GovernanceDirective,
-  LegalDepositAssessment,
-  LendingRecord,
-  PreservationPlan,
+  RepositoryAnchor,
+  Isic9101ConceptNode,
+  Isic9101CrosswalkEdge,
+  Isic9101Receipt,
+  Isic9101SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
